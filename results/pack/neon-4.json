@@ -1,0 +1,45 @@
+{
+ "test": "pack",
+ "model_key": "neon",
+ "model": "gemini-4-neon",
+ "run": 4,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:23:54Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdpXzRqYTVhZkI4MnBtTk1QeUozSW1BVRIXaV80amE1YWZCODJwbU5NUHlKM0ltQVU",
+ "seconds": 98.2,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:25:33Z",
+ "server_updated": "2026-12-17T15:25:33Z",
+ "tokens_in": 533,
+ "thought_tokens": 17136,
+ "tokens_out_incl_thinking": 17223,
+ "cost_usd": 0.259944,
+ "usage": {
+  "total_tokens": 17756,
+  "total_input_tokens": 533,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 533
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 87,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 87
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 17136
+ },
+ "text": "{\"items\": [0, 1, 5, 7, 9, 11, 14, 15, 16, 17, 18, 19, 21, 23, 26, 28, 29, 30, 31, 34, 37, 38]}",
+ "ok": true,
+ "score": 1.0,
+ "value": 805,
+ "opt": 805,
+ "weight": 550,
+ "detail": "value 805 vs best 805"
+}

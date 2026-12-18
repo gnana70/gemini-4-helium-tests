@@ -1,0 +1,40 @@
+{
+ "test": "pack",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 5,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:23:57Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdqdjRqYTZEcEJLcnk0dDRQbEoyTzZBdxIXanY0amE2RHBCS3J5NHQ0UGxKMk82QXc",
+ "seconds": 21.2,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:24:19Z",
+ "server_updated": "2026-12-17T15:24:19Z",
+ "tokens_in": 500,
+ "thought_tokens": 9591,
+ "tokens_out_incl_thinking": 9688,
+ "cost_usd": 0.02437,
+ "usage": {
+  "total_tokens": 10188,
+  "total_input_tokens": 500,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 500
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 97,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 9591,
+  "initial_input_tokens": 500
+ },
+ "text": "```json\n{\n  \"items\": [\n    0,\n    7,\n    8,\n    9,\n    12,\n    14,\n    15,\n    17,\n    23,\n    24,\n    26,\n    29,\n    33,\n    34,\n    36,\n    37,\n    38\n  ]\n}\n```",
+ "ok": false,
+ "score": 0.9652,
+ "value": 777,
+ "opt": 805,
+ "weight": 549,
+ "detail": "value 777 vs best 805"
+}
