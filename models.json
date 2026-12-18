@@ -1,0 +1,42 @@
+{
+ "_note": "One place for model ids and prices (USD per 1M tokens, standard paid tier; thinking tokens bill as output). `python helium_tests.py watch` writes helium.id the moment Google lists it. Set helium's price_in / price_out from Google's pricing page; costs are recomputed from saved token counts by `summary`, so you can set the price after the tests have run.",
+ "lite35": {
+  "id": "gemini-3.5-flash-lite",
+  "name": "Gemini 3.5 Flash-Lite",
+  "price_in": 0.3,
+  "price_out": 2.5,
+  "price_status": "Google Gemini API pricing page, read 25 Nov 2026: $0.30 in / $2.50 out per 1M tokens (output includes thinking), no dated change listed. Free tier available."
+ },
+ "helium": {
+  "id": "gemini-helium",
+  "candidates": [
+   "gemini-helium-medium",
+   "gemini-helium",
+   "gemini-4-helium",
+   "gemini-4-helium-preview",
+   "gemini-4-flash-lite"
+  ],
+  "name": "Gemini 4 Helium",
+  "price_in": 1.5,
+  "price_out": 7.5,
+  "price_status": "Google AI Studio, 18 Dec 2026 launch ('What's new in Gemini Helium' + model card): standard $1.50 in / $7.50 out per 1M tokens (output includes thinking), implicit caching $0.075, batch/flex $0.75 / $3.75, priority $2.70 / $13.50, free tier available. Matches the Google Cloud SKU list read before launch.",
+  "all_ids_seen": [
+   "gemini-helium",
+   "gemini-4-helium"
+  ]
+ },
+ "hydrogen": {
+  "id": "gemini-4-hydrogen",
+  "name": "Gemini 4 Hydrogen",
+  "price_in": 1.5,
+  "price_out": 7.5,
+  "price_status": "Google: $1.50 in / $7.50 out per 1M tokens, flat across the context window (launch post and pricing page, 12 Nov 2026). Sudoku, code and extraction results reused from the Hydrogen video's run on 12 Nov 2026 (same prompts, same model id)."
+ },
+ "neon": {
+  "id": "gemini-4-neon",
+  "name": "Gemini 4 Neon",
+  "price_in": 3.0,
+  "price_out": 15.0,
+  "price_status": "Google Gemini API pricing page (aistudio.google.com/docs/pricing), read 17 Dec 2026: standard $3.00 in / $15.00 out per 1M tokens (output includes thinking), batch and flex $1.50 / $7.50, no free tier. Launched 18 Nov 2026."
+ }
+}
