@@ -1,0 +1,45 @@
+{
+ "test": "code",
+ "model_key": "helium",
+ "model": "gemini-helium",
+ "run": 2,
+ "level": "high",
+ "submitted_utc": "2026-12-18T15:52:56Z",
+ "status": "completed",
+ "interaction_id": "v1_ChcyRllsYTVHMEZ1bWo0dDRQNzZ2WHNBcxIXMkZZbGE1RzBGdW1qNHQ0UDc2dlhzQXM",
+ "seconds": 22.9,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-18T15:53:19Z",
+ "server_updated": "2026-12-18T15:53:19Z",
+ "tokens_in": 442,
+ "thought_tokens": 6710,
+ "tokens_out_incl_thinking": 7710,
+ "cost_usd": 0.058488,
+ "usage": {
+  "total_tokens": 8152,
+  "total_input_tokens": 442,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 442
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1000,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 1000
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 6710
+ },
+ "text": "```python\nimport math\n\n\ndef evaluate(expr: str) -> int:\n    tokens: list[int | str] = []\n    i = 0\n    n = len(expr)\n\n    while i < n:\n        ch = expr[i]\n        if ch.isspace():\n            i += 1\n        elif \"0\" <= ch <= \"9\":\n            start = i\n            while i < n and \"0\" <= expr[i] <= \"9\":\n                i += 1\n            tokens.append(int(expr[start:i]))\n        elif ch == \"(\":\n            if tokens and (isinstance(tokens[-1], int) or tokens[-1] in (\")\", \"!\")):\n                tokens.append(\"*\")\n            tokens.append(\"(\")\n            i += 1\n        elif ch in \"+-*/%^!)\":\n            tokens.append(ch)\n            i += 1\n        else:\n            raise ValueError(f\"Unexpected character: {ch!r}\")\n\n    if not tokens:\n        raise ValueError(\"Empty expression\")\n\n    pos = 0\n    length = len(tokens)\n\n    def peek() -> int | str | None:\n        return tokens[pos] if pos < length else None\n\n    def parse_expr() -> int:\n        nonlocal pos\n        val = parse_mul()\n        while True:\n            op = peek()\n            if op == \"+\":\n                pos += 1\n                val += parse_mul()\n            elif op == \"-\":\n                pos += 1\n                val -= parse_mul()\n            else:\n                break\n        return val\n\n    def parse_mul() -> int:\n        nonlocal pos\n        val = parse_unary()\n        while True:\n            op = peek()\n            if op == \"*\":\n                pos += 1\n                val *= parse_unary()\n            elif op == \"/\":\n                pos += 1\n                rhs = parse_unary()\n                if rhs == 0:\n                    raise ValueError(\"Division by zero\")\n                q = abs(val) // abs(rhs)\n                val = -q if (val < 0) ^ (rhs < 0) else q\n            elif op == \"%\":\n                pos += 1\n                rhs = parse_unary()\n                if rhs == 0:\n                    raise ValueError(\"Remainder by zero\")\n                r = abs(val) % abs(rhs)\n                val = -r if val < 0 else r\n            else:\n                break\n        return val\n\n    def parse_unary() -> int:\n        nonlocal pos\n        neg = False\n        while peek() == \"-\":\n            pos += 1\n            neg = not neg\n        val = parse_power()\n        return -val if neg else val\n\n    def parse_power() -> int:\n        nonlocal pos\n        base = parse_postfix()\n        if peek() != \"^\":\n            return base\n        stack: list[tuple[int, bool]] = []\n        while peek() == \"^\":\n            pos += 1\n            neg = False\n            while peek() == \"-\":\n                pos += 1\n                neg = not neg\n            stack.append((base, neg))\n            base = parse_postfix()\n        result = base\n        while stack:\n            b, neg = stack.pop()\n            exp = -result if neg else result\n            if exp < 0:\n                raise ValueError(\"Negative exponent\")\n            result = b**exp\n        return result\n\n    def parse_postfix() -> int:\n        nonlocal pos\n        val = parse_primary()\n        while peek() == \"!\":\n            pos += 1\n            if val < 0:\n                raise ValueError(\"Factorial of negative number\")\n            val = math.factorial(val)\n        return val\n\n    def parse_primary() -> int:\n        nonlocal pos\n        tok = peek()\n        if isinstance(tok, int):\n            pos += 1\n            return tok\n        if tok == \"(\":\n            pos += 1\n            val = parse_expr()\n            if peek() != \")\":\n                raise ValueError(\"Missing closing parenthesis\")\n            pos += 1\n            return val\n        raise ValueError(f\"Unexpected token: {tok!r}\")\n\n    result = parse_expr()\n    if pos != length:\n        raise ValueError(f\"Unexpected token: {tokens[pos]!r}\")\n    return result\n```",
+ "ok": true,
+ "score": 1.0,
+ "passed": 60,
+ "of": 60,
+ "detail": "60/60 hidden cases",
+ "failed": []
+}

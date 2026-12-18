@@ -1,0 +1,89 @@
+{
+ "test": "code",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "level": "high",
+ "submitted_utc": "2026-11-25T15:06:12Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdaUGtHYV96Rkwtckl6N3NQaDUyaHVBcxIXWlBrR2FfekZMLXJJejdzUGg1Mmh1QXM",
+ "seconds": 35.4,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-11-25T15:06:48Z",
+ "server_updated": "2026-11-25T15:06:48Z",
+ "tokens_in": 418,
+ "thought_tokens": 12719,
+ "tokens_out_incl_thinking": 14195,
+ "cost_usd": 0.035613,
+ "usage": {
+  "total_tokens": 14613,
+  "total_input_tokens": 418,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 418
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1476,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 12719,
+  "initial_input_tokens": 418
+ },
+ "text": "```python\nimport re\nimport math\n\ndef evaluate(expr: str) -> int:\n    if not expr or not expr.strip():\n        raise ValueError(\"Empty expression\")\n\n    token_pattern = re.compile(r'(\\d+|[\\+\\-\\*\\/\\%\\^\\!\\(\\)]|\\s+|(.))')\n    \n    raw_tokens = []\n    for match in token_pattern.finditer(expr):\n        num, op, space, invalid = match.groups()\n        if invalid is not None:\n            raise ValueError(f\"Invalid character: {invalid}\")\n        if num is not None:\n            raw_tokens.append(('NUM', num))\n        elif op is not None:\n            raw_tokens.append(('SYM', op))\n        elif space is not None:\n            raw_tokens.append(('SPACE', space))\n\n    if not raw_tokens:\n        raise ValueError(\"Empty expression\")\n\n    categorized = []\n    for t_type, val in raw_tokens:\n        if t_type == 'NUM':\n            categorized.append(('NUM', val))\n        elif t_type == 'SYM':\n            if val in '()':\n                categorized.append(('PAREN', val))\n            else:\n                categorized.append(('OP', val))\n        elif t_type == 'SPACE':\n            categorized.append(('SPACE', val))\n\n    clean_tokens = []\n    i = 0\n    n = len(categorized)\n    \n    while i < n:\n        t, v = categorized[i]\n        if t == 'SPACE':\n            i += 1\n            continue\n        \n        if t == 'NUM' and clean_tokens and clean_tokens[-1][0] == 'NUM':\n            raise ValueError(\"Two numbers separated only by whitespace\")\n        \n        if t == 'NUM' and clean_tokens and clean_tokens[-1] == ('PAREN', ')'):\n            raise ValueError(\"Number directly after closing parenthesis\")\n\n        clean_tokens.append((t, v))\n        i += 1\n\n    if not clean_tokens:\n        raise ValueError(\"Empty expression\")\n\n    expanded_tokens = []\n    for idx, (t, v) in enumerate(clean_tokens):\n        if idx > 0:\n            prev_t, prev_v = clean_tokens[idx - 1]\n            if t == 'PAREN' and v == '(':\n                if prev_t == 'NUM' or (prev_t == 'PAREN' and prev_v == ')') or (prev_t == 'OP' and prev_v == '!'):\n                    expanded_tokens.append(('OP', '*'))\n        expanded_tokens.append((t, v))\n\n    class Parser:\n        def __init__(self, toks):\n            self.toks = toks\n            self.pos = 0\n\n        def peek(self):\n            if self.pos < len(self.toks):\n                return self.toks[self.pos]\n            return None\n\n        def consume(self):\n            tok = self.peek()\n            if tok is None:\n                raise ValueError(\"Unexpected end of expression\")\n            self.pos += 1\n            return tok\n\n        def parse_expr(self):\n            node = self.parse_term()\n            while True:\n                tok = self.peek()\n                if tok and tok[0] == 'OP' and tok[1] in ('+', '-'):\n                    op = self.consume()[1]\n                    right = self.parse_term()\n                    if op == '+':\n                        node = node + right\n                    else:\n                        node = node - right\n                else:\n                    break\n            return node\n\n        def parse_term(self):\n            node = self.parse_unary()\n            while True:\n                tok = self.peek()\n                if tok and tok[0] == 'OP' and tok[1] in ('*', '/', '%'):\n                    op = self.consume()[1]\n                    right = self.parse_unary()\n                    if op == '*':\n                        node = node * right\n                    elif op == '/':\n                        if right == 0:\n                            raise ValueError(\"Division by zero\")\n                        node = int(node / right)\n                    elif op == '%':\n                        if right == 0:\n                            raise ValueError(\"Remainder by zero\")\n                        q = int(node / right)\n                        node = node - right * q\n                else:\n                    break\n            return node\n\n        def parse_unary(self):\n            tok = self.peek()\n            if tok and tok[0] == 'OP' and tok[1] in ('-', '+'):\n                op = self.consume()[1]\n                val = self.parse_unary()\n                return -val if op == '-' else val\n            return self.parse_power()\n\n        def parse_power(self):\n            node = self.parse_factorial()\n            tok = self.peek()\n            if tok and tok[0] == 'OP' and tok[1] == '^':\n                self.consume()\n                exp = self.parse_unary()\n                if exp < 0:\n                    raise ValueError(\"Negative exponent\")\n                node = node ** exp\n            return node\n\n        def parse_factorial(self):\n            node = self.parse_primary()\n            while True:\n                tok = self.peek()\n                if tok and tok[0] == 'OP' and tok[1] == '!':\n                    self.consume()\n                    if node < 0:\n                        raise ValueError(\"Factorial of negative number\")\n                    node = math.factorial(node)\n                else:\n                    break\n            return node\n\n        def parse_primary(self):\n            tok = self.peek()\n            if tok is None:\n                raise ValueError(\"Unexpected end of expression\")\n            t, v = tok\n            if t == 'NUM':\n                self.consume()\n                return int(v)\n            elif t == 'PAREN' and v == '(':\n                self.consume()\n                node = self.parse_expr()\n                closing = self.peek()\n                if closing is None or closing != ('PAREN', ')'):\n                    raise ValueError(\"Missing closing parenthesis\")\n                self.consume()\n                return node\n            else:\n                raise ValueError(f\"Unexpected token: {tok}\")\n\n    parser = Parser(expanded_tokens)\n    result = parser.parse_expr()\n    if parser.peek() is not None:\n        raise ValueError(\"Trailing tokens\")\n    return result\n```",
+ "ok": false,
+ "score": 0.3333,
+ "passed": 20,
+ "of": 60,
+ "detail": "20/60 hidden cases",
+ "failed": [
+  [
+   "-2^2",
+   "'ValueError'"
+  ],
+  [
+   "2^3^2",
+   "'ValueError'"
+  ],
+  [
+   "-3!",
+   "'ValueError'"
+  ],
+  [
+   "2^3!",
+   "'ValueError'"
+  ],
+  [
+   "2(3+4)",
+   "'ValueError'"
+  ],
+  [
+   "(1+2)(3+4)",
+   "'ValueError'"
+  ],
+  [
+   "6/2(1+2)",
+   "'ValueError'"
+  ],
+  [
+   "-7/2",
+   "'ValueError'"
+  ],
+  [
+   "-7%2",
+   "'ValueError'"
+  ],
+  [
+   "7/-2",
+   "'ValueError'"
+  ],
+  [
+   "7%-2",
+   "'ValueError'"
+  ],
+  [
+   "--3",
+   "'ValueError'"
+  ]
+ ]
+}

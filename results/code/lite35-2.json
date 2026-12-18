@@ -1,0 +1,45 @@
+{
+ "test": "code",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 2,
+ "level": "high",
+ "submitted_utc": "2026-11-25T15:06:15Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdaX2tHYTltVExMeTltTk1QcEx1bnNRcxIXWl9rR2E5bVRMTHk5bU5NUHBMdW5zUXM",
+ "seconds": 29.5,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-11-25T15:06:45Z",
+ "server_updated": "2026-11-25T15:06:45Z",
+ "tokens_in": 418,
+ "thought_tokens": 10811,
+ "tokens_out_incl_thinking": 12086,
+ "cost_usd": 0.03034,
+ "usage": {
+  "total_tokens": 12504,
+  "total_input_tokens": 418,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 418
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1275,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 10811,
+  "initial_input_tokens": 418
+ },
+ "text": "```python\nimport math\n\ndef evaluate(expr: str) -> int:\n    if not expr or not expr.strip():\n        raise ValueError(\"Empty expression\")\n\n    tokens = []\n    i = 0\n    n = len(expr)\n\n    while i < n:\n        c = expr[i]\n        if c.isspace():\n            i += 1\n            continue\n        if c.isdigit():\n            start = i\n            while i < n and expr[i].isdigit():\n                i += 1\n            tokens.append(('NUMBER', int(expr[start:i]), start, i))\n        elif c in '+-*/%^!()':\n            type_map = {\n                '+': 'PLUS',\n                '-': 'MINUS',\n                '*': 'MUL',\n                '/': 'DIV',\n                '%': 'MOD',\n                '^': 'POW',\n                '!': 'FACT',\n                '(': 'LPAREN',\n                ')': 'RPAREN'\n            }\n            tokens.append((type_map[c], c, i, i + 1))\n            i += 1\n        else:\n            raise ValueError(f\"Invalid character: {c}\")\n\n    if not tokens:\n        raise ValueError(\"Empty expression\")\n\n    final_tokens = []\n    for idx, tok in enumerate(tokens):\n        ttype, val, start, end = tok\n        if idx > 0:\n            prev_type, prev_val, prev_start, prev_end = tokens[idx - 1]\n            \n            if prev_type == 'NUMBER' and ttype == 'NUMBER':\n                raise ValueError(\"Two numbers separated by whitespace\")\n            \n            if prev_type == 'RPAREN' and ttype == 'NUMBER':\n                raise ValueError(\"Number directly after closing parenthesis\")\n\n            if ttype == 'LPAREN':\n                if prev_type in ('NUMBER', 'RPAREN', 'FACT'):\n                    final_tokens.append(('IMPLICIT_MUL', '*', -1, -1))\n\n        final_tokens.append(tok)\n\n    def apply_bin(op, a, b):\n        if op in ('MUL', 'IMPLICIT_MUL'):\n            return a * b\n        elif op == 'PLUS':\n            return a + b\n        elif op == 'MINUS':\n            return a - b\n        elif op == 'DIV':\n            if b == 0:\n                raise ValueError(\"Division by zero\")\n            return int(a / b)\n        elif op == 'MOD':\n            if b == 0:\n                raise ValueError(\"Remainder by zero\")\n            return a - int(a / b) * b\n        else:\n            raise ValueError(f\"Unknown binary operator {op}\")\n\n    def apply_pow(a, b):\n        if b < 0:\n            raise ValueError(\"Negative exponent\")\n        return a ** b\n\n    def apply_fact(a):\n        if a < 0:\n            raise ValueError(\"Factorial of a negative number\")\n        return math.factorial(a)\n\n    pos = 0\n\n    def current():\n        if pos < len(final_tokens):\n            return final_tokens[pos]\n        return None\n\n    def advance():\n        nonlocal pos\n        pos += 1\n\n    def parse_expr():\n        node = parse_term()\n        while True:\n            tok = current()\n            if tok and tok[0] in ('PLUS', 'MINUS'):\n                advance()\n                right = parse_term()\n                node = apply_bin(tok[0], node, right)\n            else:\n                break\n        return node\n\n    def parse_term():\n        node = parse_unary()\n        while True:\n            tok = current()\n            if tok and tok[0] in ('MUL', 'DIV', 'MOD', 'IMPLICIT_MUL'):\n                advance()\n                right = parse_unary()\n                node = apply_bin(tok[0], node, right)\n            else:\n                break\n        return node\n\n    def parse_unary():\n        tok = current()\n        if tok and tok[0] == 'MINUS':\n            advance()\n            val = parse_unary()\n            return -val\n        return parse_power()\n\n    def parse_power():\n        node = parse_postfix()\n        tok = current()\n        if tok and tok[0] == 'POW':\n            advance()\n            right = parse_power()\n            node = apply_pow(node, right)\n        return node\n\n    def parse_postfix():\n        node = parse_primary()\n        while True:\n            tok = current()\n            if tok and tok[0] == 'FACT':\n                advance()\n                node = apply_fact(node)\n            else:\n                break\n        return node\n\n    def parse_primary():\n        tok = current()\n        if tok is None:\n            raise ValueError(\"Unexpected end of expression\")\n        \n        if tok[0] == 'NUMBER':\n            advance()\n            return tok[1]\n        elif tok[0] == 'LPAREN':\n            advance()\n            val = parse_expr()\n            next_tok = current()\n            if next_tok is None or next_tok[0] != 'RPAREN':\n                raise ValueError(\"Missing closing parenthesis\")\n            advance()\n            return val\n        else:\n            raise ValueError(f\"Unexpected token {tok[1]}\")\n\n    result = parse_expr()\n    if current() is not None:\n        raise ValueError(\"Unexpected token at the end of expression\")\n    return result\n```",
+ "ok": false,
+ "score": 0.9833,
+ "passed": 59,
+ "of": 60,
+ "detail": "59/60 hidden cases",
+ "failed": [
+  [
+   "2^-0",
+   "'ValueError'"
+  ]
+ ]
+}

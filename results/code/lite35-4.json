@@ -1,0 +1,49 @@
+{
+ "test": "code",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 4,
+ "level": "high",
+ "submitted_utc": "2026-11-25T15:06:20Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdiZmtHYTRuckROQ1I2OTRQNGNlZi1RMBIXYmZrR2E0bnJETkNSNjk0UDRjZWYtUTA",
+ "seconds": 41.0,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-11-25T15:07:02Z",
+ "server_updated": "2026-11-25T15:07:02Z",
+ "tokens_in": 418,
+ "thought_tokens": 15627,
+ "tokens_out_incl_thinking": 17065,
+ "cost_usd": 0.042788,
+ "usage": {
+  "total_tokens": 17483,
+  "total_input_tokens": 418,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 418
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1438,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 15627,
+  "initial_input_tokens": 418
+ },
+ "text": "```python\nimport re\nimport math\n\ndef evaluate(expr: str) -> int:\n    def tokenize(s: str):\n        token_pattern = re.compile(r'\\s*(?:(\\d+)|([+\\-*/%^!()]))')\n        pos = 0\n        tokens = []\n        while pos < len(s):\n            match = token_pattern.match(s, pos)\n            if not match or match.start() != pos:\n                raise ValueError(\"Malformed expression\")\n            num, op = match.groups()\n            if num is not None:\n                tokens.append(('NUMBER', int(num)))\n            else:\n                tokens.append((op, op))\n            pos = match.end()\n        if not tokens:\n            raise ValueError(\"Empty expression\")\n        return tokens\n\n    def preprocess_tokens(tokens):\n        new_tokens = []\n        for i, tok in enumerate(tokens):\n            if i > 0:\n                prev = tokens[i-1]\n                prev_type = prev[0]\n                curr_type = tok[0]\n                \n                if prev_type == 'NUMBER' and curr_type == 'NUMBER':\n                    raise ValueError(\"Malformed expression\")\n                if prev_type == ')' and curr_type == 'NUMBER':\n                    raise ValueError(\"Malformed expression\")\n                if prev_type == '!' and curr_type == 'NUMBER':\n                    raise ValueError(\"Malformed expression\")\n                if prev_type == '!' and curr_type == '!':\n                    raise ValueError(\"Malformed expression\")\n                \n                if prev_type in ('NUMBER', ')', '!') and curr_type == '(':\n                    new_tokens.append(('*', '*'))\n                \n                if prev_type == '(' and curr_type in ('*', '/', '%', '^', '+'):\n                    if curr_type != '-':\n                        raise ValueError(\"Malformed expression\")\n            new_tokens.append(tok)\n        return new_tokens\n\n    tokens = preprocess_tokens(tokenize(expr))\n\n    class Parser:\n        def __init__(self, toks):\n            self.tokens = toks\n            self.pos = 0\n\n        def peek(self):\n            if self.pos < len(self.tokens):\n                return self.tokens[self.pos]\n            return (None, None)\n\n        def consume(self, expected_type=None):\n            tok = self.peek()\n            if tok[0] is None:\n                raise ValueError(\"Unexpected end of expression\")\n            if expected_type is not None and tok[0] != expected_type:\n                raise ValueError(f\"Expected {expected_type}, got {tok[0]}\")\n            self.pos += 1\n            return tok\n\n        def parse(self):\n            val = self.parse_additive()\n            if self.peek()[0] is not None:\n                raise ValueError(\"Malformed expression\")\n            return val\n\n        def parse_additive(self):\n            left = self.parse_multiplicative()\n            while True:\n                tok = self.peek()[0]\n                if tok in ('+', '-'):\n                    op = self.consume()[0]\n                    right = self.parse_multiplicative()\n                    left = self.apply_binop(op, left, right)\n                else:\n                    break\n            return left\n\n        def parse_multiplicative(self):\n            left = self.parse_unary()\n            while True:\n                tok = self.peek()[0]\n                if tok in ('*', '/', '%'):\n                    op = self.consume()[0]\n                    right = self.parse_unary()\n                    left = self.apply_binop(op, left, right)\n                else:\n                    break\n            return left\n\n        def parse_unary(self):\n            if self.peek()[0] == '-':\n                self.consume('-')\n                val = self.parse_unary()\n                return -val\n            return self.parse_power()\n\n        def parse_power(self):\n            left = self.parse_factorial()\n            if self.peek()[0] == '^':\n                self.consume('^')\n                right = self.parse_unary()\n                left = self.apply_binop('^', left, right)\n            return left\n\n        def parse_factorial(self):\n            left = self.parse_primary()\n            while self.peek()[0] == '!':\n                self.consume('!')\n                if not isinstance(left, int) or left < 0:\n                    raise ValueError(\"Factorial of a negative number\")\n                left = math.factorial(left)\n            return left\n\n        def parse_primary(self):\n            tok_type, tok_val = self.peek()\n            if tok_type == 'NUMBER':\n                self.consume()\n                return tok_val\n            elif tok_type == '(':\n                self.consume('(')\n                val = self.parse_additive()\n                if self.peek()[0] == ')':\n                    self.consume(')')\n                    return val\n                else:\n                    raise ValueError(\"Mismatched parentheses\")\n            else:\n                raise ValueError(\"Malformed expression\")\n\n        def apply_binop(self, op, left, right):\n            if op == '+':\n                return left + right\n            elif op == '-':\n                return left - right\n            elif op == '*':\n                return left * right\n            elif op == '/':\n                if right == 0:\n                    raise ValueError(\"Division by zero\")\n                q = abs(left) // abs(right)\n                sign = -1 if (left < 0) ^ (right < 0) else 1\n                return sign * q\n            elif op == '%':\n                if right == 0:\n                    raise ValueError(\"Remainder by zero\")\n                q = abs(left) // abs(right)\n                sign = -1 if (left < 0) ^ (right < 0) else 1\n                q_trunc = sign * q\n                return left - q_trunc * right\n            elif op == '^':\n                if right < 0:\n                    raise ValueError(\"Negative exponent\")\n                try:\n                    return left ** right\n                except OverflowError:\n                    raise ValueError(\"Overflow in power\")\n            else:\n                raise ValueError(f\"Unknown operator {op}\")\n\n    parser = Parser(tokens)\n    return parser.parse()\n```",
+ "ok": false,
+ "score": 0.9667,
+ "passed": 58,
+ "of": 60,
+ "detail": "58/60 hidden cases",
+ "failed": [
+  [
+   "3!!",
+   "'ValueError'"
+  ],
+  [
+   " 12 +  3 * ( 4 - 1 ) ",
+   "'ValueError'"
+  ]
+ ]
+}

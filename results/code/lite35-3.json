@@ -1,0 +1,40 @@
+{
+ "test": "code",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 3,
+ "level": "high",
+ "submitted_utc": "2026-11-25T15:06:18Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdhdmtHYS12ek8tT0s0LUVQdF9hbS1RdxIXYXZrR2EtdnpPLU9LNC1FUHRfYW0tUXc",
+ "seconds": 36.3,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-11-25T15:06:55Z",
+ "server_updated": "2026-11-25T15:06:55Z",
+ "tokens_in": 418,
+ "thought_tokens": 13513,
+ "tokens_out_incl_thinking": 14669,
+ "cost_usd": 0.036798,
+ "usage": {
+  "total_tokens": 15087,
+  "total_input_tokens": 418,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 418
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1156,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 13513,
+  "initial_input_tokens": 418
+ },
+ "text": "```python\nimport math\n\ndef evaluate(expr: str) -> int:\n    if not expr or not expr.strip():\n        raise ValueError(\"Empty expression\")\n\n    tokens = []\n    i = 0\n    n = len(expr)\n    prev_type = None\n\n    while i < n:\n        c = expr[i]\n        if c.isspace():\n            i += 1\n            continue\n\n        if c.isdigit():\n            start = i\n            while i < n and expr[i].isdigit():\n                i += 1\n            if prev_type in ('NUMBER', 'RPAREN', 'FACT'):\n                raise ValueError(\"Malformed expression\")\n            tokens.append(('NUMBER', int(expr[start:i])))\n            prev_type = 'NUMBER'\n        elif c in '+-*/%^!()':\n            t_map = {\n                '+': 'PLUS',\n                '-': 'MINUS',\n                '*': 'MUL',\n                '/': 'DIV',\n                '%': 'MOD',\n                '^': 'POW',\n                '!': 'FACT',\n                '(': 'LPAREN',\n                ')': 'RPAREN'\n            }\n            t_type = t_map[c]\n\n            if t_type == 'LPAREN' and prev_type in ('NUMBER', 'RPAREN', 'FACT'):\n                tokens.append(('MUL', '*'))\n            \n            if prev_type == 'RPAREN' and t_type == 'NUMBER':\n                raise ValueError(\"Malformed expression\")\n            \n            if prev_type == 'FACT' and t_type == 'NUMBER':\n                raise ValueError(\"Malformed expression\")\n\n            tokens.append((t_type, c))\n            prev_type = t_type\n            i += 1\n        else:\n            raise ValueError(f\"Invalid character: {c}\")\n\n    if not tokens:\n        raise ValueError(\"Empty expression\")\n\n    tokens.append(('EOF', None))\n\n    def trunc_div(a, b):\n        if b == 0:\n            raise ValueError(\"Division by zero\")\n        q = abs(a) // abs(b)\n        if (a < 0) ^ (b < 0):\n            q = -q\n        return q\n\n    def trunc_mod(a, b):\n        if b == 0:\n            raise ValueError(\"Remainder by zero\")\n        q = trunc_div(a, b)\n        return a - q * b\n\n    pos = 0\n\n    def peek():\n        return tokens[pos]\n\n    def consume(expected_type=None):\n        nonlocal pos\n        t_type, t_val = tokens[pos]\n        if expected_type and t_type != expected_type:\n            raise ValueError(f\"Expected {expected_type}\")\n        pos += 1\n        return t_val\n\n    def parse_expr():\n        node = parse_term()\n        while peek()[0] in ('PLUS', 'MINUS'):\n            op_type, _ = tokens[pos]\n            consume()\n            right = parse_term()\n            if op_type == 'PLUS':\n                node = node + right\n            else:\n                node = node - right\n        return node\n\n    def parse_term():\n        node = parse_unary()\n        while peek()[0] in ('MUL', 'DIV', 'MOD'):\n            op_type, _ = tokens[pos]\n            consume()\n            right = parse_unary()\n            if op_type == 'MUL':\n                node = node * right\n            elif op_type == 'DIV':\n                node = trunc_div(node, right)\n            elif op_type == 'MOD':\n                node = trunc_mod(node, right)\n        return node\n\n    def parse_unary():\n        if peek()[0] == 'MINUS':\n            consume()\n            return -parse_unary()\n        return parse_power()\n\n    def parse_power():\n        base = parse_factor()\n        if peek()[0] == 'POW':\n            consume()\n            exp = parse_unary()\n            if exp < 0:\n                raise ValueError(\"Negative exponent\")\n            base = base ** exp\n        return base\n\n    def parse_factor():\n        node = parse_primary()\n        while peek()[0] == 'FACT':\n            consume()\n            if node < 0:\n                raise ValueError(\"Factorial of negative number\")\n            node = math.factorial(node)\n        return node\n\n    def parse_primary():\n        t_type, t_val = peek()\n        if t_type == 'NUMBER':\n            consume()\n            return t_val\n        elif t_type == 'LPAREN':\n            consume()\n            node = parse_expr()\n            if peek()[0] != 'RPAREN':\n                raise ValueError(\"Missing closing parenthesis\")\n            consume()\n            return node\n        else:\n            raise ValueError(\"Malformed expression\")\n\n    result = parse_expr()\n    if peek()[0] != 'EOF':\n        raise ValueError(\"Malformed expression\")\n    return result\n```",
+ "ok": true,
+ "score": 1.0,
+ "passed": 60,
+ "of": 60,
+ "detail": "60/60 hidden cases",
+ "failed": []
+}

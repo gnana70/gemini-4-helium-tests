@@ -1,0 +1,45 @@
+{
+ "test": "code",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 5,
+ "level": "high",
+ "submitted_utc": "2026-11-25T15:06:23Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdiX2tHYTZ2VUhxeVJqdU1QeDlfaTBRYxIXYl9rR2E2dlVIcXlSanVNUHg5X2kwUWM",
+ "seconds": 48.7,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-11-25T15:07:12Z",
+ "server_updated": "2026-11-25T15:07:12Z",
+ "tokens_in": 418,
+ "thought_tokens": 18061,
+ "tokens_out_incl_thinking": 19857,
+ "cost_usd": 0.049768,
+ "usage": {
+  "total_tokens": 20275,
+  "total_input_tokens": 418,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 418
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1796,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 18061,
+  "initial_input_tokens": 418
+ },
+ "text": "```python\nimport re\nimport math\n\ndef evaluate(expr: str) -> int:\n    if not expr or not expr.strip():\n        raise ValueError(\"Empty expression\")\n    \n    invalid_chars = re.findall(r'[^\\d\\+\\-\\*\\/\\%\\^\\!\\(\\)\\s]', expr)\n    if invalid_chars:\n        raise ValueError(f\"Invalid character: {invalid_chars[0]}\")\n    \n    token_pattern = re.compile(r'(\\d+|[\\+\\-\\*\\/\\%\\^\\!\\(\\)])')\n    raw_tokens = token_pattern.findall(expr)\n    \n    reconstructed = \"\".join(raw_tokens)\n    stripped_expr = \"\".join(expr.split())\n    if reconstructed != stripped_expr:\n        raise ValueError(\"Malformed expression\")\n        \n    if not raw_tokens:\n        raise ValueError(\"Empty expression\")\n        \n    tokens = []\n    for t in raw_tokens:\n        if t.isdigit():\n            tokens.append(('NUM', int(t)))\n        elif t == '(':\n            tokens.append(('LPAREN', t))\n        elif t == ')':\n            tokens.append(('RPAREN', t))\n        elif t == '!':\n            tokens.append(('FACT', t))\n        else:\n            tokens.append(('OP', t))\n            \n    processed = []\n    for i, t in enumerate(tokens):\n        if i > 0:\n            prev = tokens[i-1]\n            prev_type, prev_val = prev\n            curr_type, curr_val = t\n            \n            if prev_type == 'NUM' and curr_type == 'NUM':\n                raise ValueError(\"Two numbers separated only by whitespace\")\n            elif prev_type == 'RPAREN' and curr_type == 'NUM':\n                raise ValueError(\"Number directly after closing parenthesis\")\n            elif prev_type == 'FACT' and curr_type == 'NUM':\n                raise ValueError(\"Number directly after factorial\")\n            \n            if (prev_type == 'NUM' and curr_type == 'LPAREN') or \\\n               (prev_type == 'RPAREN' and curr_type == 'LPAREN') or \\\n               (prev_type == 'FACT' and curr_type == 'LPAREN'):\n                processed.append(('OP', '*'))\n                \n        processed.append(t)\n    tokens = processed\n\n    class Parser:\n        def __init__(self, toks):\n            self.tokens = toks\n            self.pos = 0\n\n        def peek(self):\n            if self.pos < len(self.tokens):\n                return self.tokens[self.pos]\n            return None\n\n        def consume(self):\n            t = self.peek()\n            if t is None:\n                raise ValueError(\"Unexpected end of expression\")\n            self.pos += 1\n            return t\n\n    p = Parser(tokens)\n    \n    def parse_additive():\n        node = parse_multiplicative()\n        while True:\n            t = p.peek()\n            if t and t[0] == 'OP' and t[1] in ('+', '-'):\n                op = p.consume()[1]\n                right = parse_multiplicative()\n                node = (op, node, right)\n            else:\n                break\n        return node\n\n    def parse_multiplicative():\n        node = parse_unary()\n        while True:\n            t = p.peek()\n            if t and t[0] == 'OP' and t[1] in ('*', '/', '%'):\n                op = p.consume()[1]\n                right = parse_unary()\n                node = (op, node, right)\n            else:\n                break\n        return node\n\n    def parse_unary():\n        count = 0\n        while True:\n            t = p.peek()\n            if t and t[0] == 'OP' and t[1] == '-':\n                p.consume()\n                count += 1\n            else:\n                break\n        node = parse_power()\n        if count % 2 == 1:\n            node = ('NEG', node)\n        return node\n\n    def parse_power():\n        node = parse_postfix()\n        t = p.peek()\n        if t and t[0] == 'OP' and t[1] == '^':\n            p.consume()\n            right = parse_power()\n            node = ('^', node, right)\n        return node\n\n    def parse_postfix():\n        node = parse_primary()\n        while True:\n            t = p.peek()\n            if t and t[0] == 'FACT':\n                p.consume()\n                node = ('!', node)\n            else:\n                break\n        return node\n\n    def parse_primary():\n        t = p.peek()\n        if t is None:\n            raise ValueError(\"Unexpected end of expression\")\n        if t[0] == 'NUM':\n            p.consume()\n            return ('NUM', t[1])\n        elif t[0] == 'LPAREN':\n            p.consume()\n            node = parse_additive()\n            next_t = p.peek()\n            if next_t is None or next_t[0] != 'RPAREN':\n                raise ValueError(\"Missing closing parenthesis\")\n            p.consume()\n            return node\n        else:\n            raise ValueError(f\"Unexpected token: {t}\")\n\n    ast = parse_additive()\n    if p.peek() is not None:\n        raise ValueError(\"Extra tokens at the end\")\n\n    def eval_node(node):\n        if not isinstance(node, tuple):\n            raise ValueError(\"Invalid AST node\")\n        \n        tag = node[0]\n        if tag == 'NUM':\n            return node[1]\n        elif tag == 'NEG':\n            return -eval_node(node[1])\n        elif tag == '!':\n            val = eval_node(node[1])\n            if val < 0:\n                raise ValueError(\"Factorial of a negative number\")\n            try:\n                return math.factorial(val)\n            except ValueError:\n                raise ValueError(\"Factorial error\")\n        elif tag == '+':\n            return eval_node(node[1]) + eval_node(node[2])\n        elif tag == '-':\n            return eval_node(node[1]) - eval_node(node[2])\n        elif tag == '*':\n            return eval_node(node[1]) * eval_node(node[2])\n        elif tag == '/':\n            a = eval_node(node[1])\n            b = eval_node(node[2])\n            if b == 0:\n                raise ValueError(\"Division by zero\")\n            if a % b == 0:\n                return a // b\n            else:\n                q = a // b\n                if (a < 0) != (b < 0):\n                    q += 1\n                return q\n        elif tag == '%':\n            a = eval_node(node[1])\n            b = eval_node(node[2])\n            if b == 0:\n                raise ValueError(\"Remainder by zero\")\n            if a % b == 0:\n                q = a // b\n            else:\n                q = a // b\n                if (a < 0) != (b < 0):\n                    q += 1\n            return a - q * b\n        elif tag == '^':\n            base = eval_node(node[1])\n            exp = eval_node(node[2])\n            if exp < 0:\n                raise ValueError(\"Negative exponent\")\n            try:\n                return pow(base, exp)\n            except (ValueError, OverflowError):\n                raise ValueError(\"Power computation error\")\n        else:\n            raise ValueError(f\"Unknown operator {tag}\")\n\n    return eval_node(ast)\n```",
+ "ok": false,
+ "score": 0.9833,
+ "passed": 59,
+ "of": 60,
+ "detail": "59/60 hidden cases",
+ "failed": [
+  [
+   "2^-0",
+   "'ValueError'"
+  ]
+ ]
+}
