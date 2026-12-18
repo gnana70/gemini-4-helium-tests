@@ -1,0 +1,1561 @@
+{
+ "generated_utc": "2026-12-18T16:13:05Z",
+ "models": {
+  "lite35": {
+   "id": "gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "price_in": 0.3,
+   "price_out": 2.5,
+   "price_status": "Google Gemini API pricing page, read 25 Nov 2026: $0.30 in / $2.50 out per 1M tokens (output includes thinking), no dated change listed. Free tier available."
+  },
+  "helium": {
+   "id": "gemini-helium",
+   "candidates": [
+    "gemini-helium-medium",
+    "gemini-helium",
+    "gemini-4-helium",
+    "gemini-4-helium-preview",
+    "gemini-4-flash-lite"
+   ],
+   "name": "Gemini 4 Helium",
+   "price_in": 1.5,
+   "price_out": 7.5,
+   "price_status": "Google AI Studio, 18 Dec 2026 launch ('What's new in Gemini Helium' + model card): standard $1.50 in / $7.50 out per 1M tokens (output includes thinking), implicit caching $0.075, batch/flex $0.75 / $3.75, priority $2.70 / $13.50, free tier available. Matches the Google Cloud SKU list read before launch.",
+   "all_ids_seen": [
+    "gemini-helium",
+    "gemini-4-helium"
+   ]
+  },
+  "hydrogen": {
+   "id": "gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen",
+   "price_in": 1.5,
+   "price_out": 7.5,
+   "price_status": "Google: $1.50 in / $7.50 out per 1M tokens, flat across the context window (launch post and pricing page, 12 Nov 2026). Sudoku, code and extraction results reused from the Hydrogen video's run on 12 Nov 2026 (same prompts, same model id)."
+  },
+  "neon": {
+   "id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "price_in": 3.0,
+   "price_out": 15.0,
+   "price_status": "Google Gemini API pricing page (aistudio.google.com/docs/pricing), read 17 Dec 2026: standard $3.00 in / $15.00 out per 1M tokens (output includes thinking), batch and flex $1.50 / $7.50, no free tier. Launched 18 Nov 2026."
+  }
+ },
+ "tests": {
+  "sudoku": {
+   "helium": {
+    "n": 3,
+    "ok": 3,
+    "score": 1.0,
+    "cost": 0.1745,
+    "when": "2026-12-18T15:52:39Z",
+    "level": "high",
+    "sec": 61.6,
+    "secs": [
+     54.5,
+     61.6,
+     68.1
+    ],
+    "thought": 23138,
+    "oks": [
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells"
+    ],
+    "wrong_cells": [
+     0,
+     0,
+     0
+    ]
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.25481,
+    "when": "2026-11-12T17:45:39Z",
+    "level": "high",
+    "sec": 139.9,
+    "secs": [
+     82.4,
+     137.6,
+     139.9,
+     142.9,
+     189.8
+    ],
+    "thought": 33843,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells"
+    ],
+    "wrong_cells": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 0,
+    "score": 0.4519,
+    "cost": 0.07629,
+    "when": "2026-11-25T15:05:59Z",
+    "level": "high",
+    "sec": 72.8,
+    "secs": [
+     53.4,
+     65.7,
+     72.8,
+     86.4,
+     87.6
+    ],
+    "thought": 30406,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "51 wrong cells",
+     "47 wrong cells",
+     "46 wrong cells",
+     "37 wrong cells",
+     "41 wrong cells"
+    ],
+    "wrong_cells": [
+     51,
+     47,
+     46,
+     37,
+     41
+    ]
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.4233,
+    "when": "2026-12-17T14:44:55Z",
+    "level": "high",
+    "sec": 168.7,
+    "secs": [
+     148.9,
+     164.1,
+     168.7,
+     176.6,
+     193.9
+    ],
+    "thought": 28091,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells"
+    ],
+    "wrong_cells": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "code": {
+   "helium": {
+    "n": 3,
+    "ok": 3,
+    "score": 1.0,
+    "cost": 0.06905,
+    "when": "2026-12-18T15:52:51Z",
+    "level": "high",
+    "sec": 25.7,
+    "secs": [
+     22.9,
+     25.7,
+     31.3
+    ],
+    "thought": 8184,
+    "oks": [
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "60/60 hidden cases",
+     "60/60 hidden cases",
+     "60/60 hidden cases"
+    ],
+    "passed": [
+     60,
+     60,
+     60
+    ]
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.06691,
+    "when": "2026-11-12T17:45:56Z",
+    "level": "high",
+    "sec": 41.2,
+    "secs": [
+     32.3,
+     34.2,
+     41.2,
+     43.3,
+     47.2
+    ],
+    "thought": 7859,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "60/60 hidden cases",
+     "60/60 hidden cases",
+     "60/60 hidden cases",
+     "60/60 hidden cases",
+     "60/60 hidden cases"
+    ],
+    "passed": [
+     60,
+     60,
+     60,
+     60,
+     60
+    ]
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 1,
+    "score": 0.8533,
+    "cost": 0.03906,
+    "when": "2026-11-25T15:06:12Z",
+    "level": "high",
+    "sec": 36.3,
+    "secs": [
+     29.5,
+     35.4,
+     36.3,
+     41.0,
+     48.7
+    ],
+    "thought": 14146,
+    "oks": [
+     false,
+     false,
+     true,
+     false,
+     false
+    ],
+    "details": [
+     "20/60 hidden cases",
+     "59/60 hidden cases",
+     "60/60 hidden cases",
+     "58/60 hidden cases",
+     "59/60 hidden cases"
+    ],
+    "passed": [
+     20,
+     59,
+     60,
+     58,
+     59
+    ]
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.22707,
+    "when": "2026-12-17T14:45:12Z",
+    "level": "high",
+    "sec": 98.4,
+    "secs": [
+     91.9,
+     94.7,
+     98.4,
+     99.6,
+     105.5
+    ],
+    "thought": 14058,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "60/60 hidden cases",
+     "60/60 hidden cases",
+     "60/60 hidden cases",
+     "60/60 hidden cases",
+     "60/60 hidden cases"
+    ],
+    "passed": [
+     60,
+     60,
+     60,
+     60,
+     60
+    ]
+   }
+  },
+  "extract": {
+   "helium": {
+    "n": 3,
+    "ok": 3,
+    "score": 1.0,
+    "cost": 0.01702,
+    "when": "2026-12-18T15:53:42Z",
+    "level": "low",
+    "sec": 6.5,
+    "secs": [
+     4.3,
+     6.5,
+     7.6
+    ],
+    "thought": 694,
+    "oks": [
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "105/105 fields",
+     "105/105 fields",
+     "105/105 fields"
+    ],
+    "wrong_keys": {},
+    "us_date_errors": 0,
+    "fields": [
+     105,
+     105,
+     105
+    ]
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.02343,
+    "when": "2026-11-12T17:46:14Z",
+    "level": "low",
+    "sec": 15.0,
+    "secs": [
+     9.8,
+     12.5,
+     15.0,
+     24.2,
+     25.4
+    ],
+    "thought": 1551,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "105/105 fields",
+     "105/105 fields",
+     "105/105 fields",
+     "105/105 fields",
+     "105/105 fields"
+    ],
+    "wrong_keys": {},
+    "us_date_errors": 0,
+    "fields": [
+     105,
+     105,
+     105,
+     105,
+     105
+    ]
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 0,
+    "score": 0.9829,
+    "cost": 0.00369,
+    "when": "2026-11-25T15:06:25Z",
+    "level": "low",
+    "sec": 4.4,
+    "secs": [
+     3.9,
+     4.0,
+     4.4,
+     4.4,
+     4.5
+    ],
+    "thought": 0,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "103/105 fields",
+     "103/105 fields",
+     "103/105 fields",
+     "103/105 fields",
+     "104/105 fields"
+    ],
+    "wrong_keys": {
+     "date": 9
+    },
+    "us_date_errors": 9,
+    "fields": [
+     103,
+     103,
+     103,
+     103,
+     104
+    ]
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.04879,
+    "when": "2026-12-17T14:45:26Z",
+    "level": "low",
+    "sec": 18.6,
+    "secs": [
+     17.5,
+     18.4,
+     18.6,
+     18.9,
+     19.3
+    ],
+    "thought": 1681,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "105/105 fields",
+     "105/105 fields",
+     "105/105 fields",
+     "105/105 fields",
+     "105/105 fields"
+    ],
+    "wrong_keys": {},
+    "us_date_errors": 0,
+    "fields": [
+     105,
+     105,
+     105,
+     105,
+     105
+    ]
+   }
+  },
+  "route": {
+   "helium": {
+    "n": 3,
+    "ok": 0,
+    "score": 0.9933,
+    "cost": 0.421,
+    "when": "2026-12-18T15:54:18Z",
+    "level": "high",
+    "sec": 148.3,
+    "secs": [
+     126.7,
+     148.3,
+     153.0
+    ],
+    "thought": 55932,
+    "oks": [
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "498.8 vs best 495.1",
+     "498.8 vs best 495.1",
+     "497.9 vs best 495.1"
+    ],
+    "scores": [
+     0.9927,
+     0.9927,
+     0.9945
+    ],
+    "best": [
+     false,
+     false,
+     false
+    ]
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 1,
+    "score": 0.9943,
+    "cost": 0.37036,
+    "when": "2026-12-17T15:22:28Z",
+    "level": "high",
+    "sec": 163.9,
+    "secs": [
+     143.7,
+     145.5,
+     163.9,
+     171.6,
+     175.7
+    ],
+    "thought": 49180,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "details": [
+     "497.3 vs best 495.1",
+     "497.3 vs best 495.1",
+     "497.3 vs best 495.1",
+     "502.9 vs best 495.1",
+     "495.1 vs best 495.1"
+    ],
+    "scores": [
+     0.9957,
+     0.9957,
+     0.9957,
+     0.9846,
+     1.0
+    ],
+    "best": [
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 0,
+    "score": 0.9263,
+    "cost": 0.01664,
+    "when": "2026-12-17T15:22:24Z",
+    "level": "high",
+    "sec": 11.5,
+    "secs": [
+     8.5,
+     10.1,
+     11.5,
+     21.8,
+     23.5
+    ],
+    "thought": 6488,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "565.6 vs best 495.1",
+     "537.1 vs best 495.1",
+     "551.0 vs best 495.1",
+     "507.2 vs best 495.1",
+     "516.0 vs best 495.1"
+    ],
+    "scores": [
+     0.8754,
+     0.9219,
+     0.8986,
+     0.9763,
+     0.9595
+    ],
+    "best": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "neon": {
+    "n": 1,
+    "ok": 1,
+    "score": 1.0,
+    "cost": 1.64614,
+    "when": "2026-12-17T15:23:03Z",
+    "level": "high",
+    "sec": 571.8,
+    "secs": [
+     571.8
+    ],
+    "thought": 96347,
+    "oks": [
+     true
+    ],
+    "details": [
+     "495.1 vs best 495.1"
+    ],
+    "scores": [
+     1.0
+    ],
+    "best": [
+     true
+    ]
+   }
+  },
+  "pack": {
+   "helium": {
+    "n": 3,
+    "ok": 3,
+    "score": 1.0,
+    "cost": 0.13464,
+    "when": "2026-12-18T15:54:31Z",
+    "level": "high",
+    "sec": 46.1,
+    "secs": [
+     42.7,
+     46.1,
+     48.2
+    ],
+    "thought": 17760,
+    "oks": [
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "value 805 vs best 805",
+     "value 805 vs best 805",
+     "value 805 vs best 805"
+    ],
+    "scores": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "best": [
+     true,
+     true,
+     true
+    ]
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.12557,
+    "when": "2026-12-17T15:23:21Z",
+    "level": "high",
+    "sec": 53.7,
+    "secs": [
+     38.3,
+     39.4,
+     53.7,
+     64.4,
+     79.2
+    ],
+    "thought": 16551,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "value 805 vs best 805",
+     "value 805 vs best 805",
+     "value 805 vs best 805",
+     "value 805 vs best 805",
+     "value 805 vs best 805"
+    ],
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "best": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 0,
+    "score": 0.9789,
+    "cost": 0.03053,
+    "when": "2026-12-17T15:23:16Z",
+    "level": "high",
+    "sec": 24.8,
+    "secs": [
+     21.2,
+     21.8,
+     24.8,
+     31.0,
+     33.0
+    ],
+    "thought": 12067,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "value 802 vs best 805",
+     "value 802 vs best 805",
+     "value 778 vs best 805",
+     "value 781 vs best 805",
+     "value 777 vs best 805"
+    ],
+    "scores": [
+     0.9963,
+     0.9963,
+     0.9665,
+     0.9702,
+     0.9652
+    ],
+    "best": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.26958,
+    "when": "2026-12-17T15:23:25Z",
+    "level": "high",
+    "sec": 104.6,
+    "secs": [
+     93.5,
+     98.2,
+     104.6,
+     107.1,
+     108.4
+    ],
+    "thought": 17777,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "value 805 vs best 805",
+     "value 805 vs best 805",
+     "value 805 vs best 805",
+     "value 805 vs best 805",
+     "value 805 vs best 805"
+    ],
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "best": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "sched": {
+   "helium": {
+    "n": 3,
+    "ok": 3,
+    "score": 1.0,
+    "cost": 0.16869,
+    "when": "2026-12-18T15:56:04Z",
+    "level": "high",
+    "sec": 65.1,
+    "secs": [
+     59.7,
+     65.1,
+     68.0
+    ],
+    "thought": 22370,
+    "oks": [
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "cost 703 vs best 703",
+     "cost 703 vs best 703",
+     "cost 703 vs best 703"
+    ],
+    "scores": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "best": [
+     true,
+     true,
+     true
+    ]
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.21731,
+    "when": "2026-12-17T15:24:13Z",
+    "level": "high",
+    "sec": 106.1,
+    "secs": [
+     68.6,
+     87.6,
+     106.1,
+     119.6,
+     132.9
+    ],
+    "thought": 28852,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "cost 703 vs best 703",
+     "cost 703 vs best 703",
+     "cost 703 vs best 703",
+     "cost 703 vs best 703",
+     "cost 703 vs best 703"
+    ],
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "best": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 0,
+    "score": 0.7973,
+    "cost": 0.03682,
+    "when": "2026-12-17T15:24:08Z",
+    "level": "high",
+    "sec": 38.7,
+    "secs": [
+     21.4,
+     35.5,
+     38.7,
+     39.4,
+     46.2
+    ],
+    "thought": 14626,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "cost 986 vs best 703",
+     "cost 759 vs best 703",
+     "cost 827 vs best 703",
+     "cost 827 vs best 703",
+     "cost 1086 vs best 703"
+    ],
+    "scores": [
+     0.713,
+     0.9262,
+     0.8501,
+     0.8501,
+     0.6473
+    ],
+    "best": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.57326,
+    "when": "2026-12-17T15:24:42Z",
+    "level": "high",
+    "sec": 231.3,
+    "secs": [
+     225.1,
+     228.0,
+     231.3,
+     241.6,
+     255.4
+    ],
+    "thought": 38092,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "cost 703 vs best 703",
+     "cost 703 vs best 703",
+     "cost 703 vs best 703",
+     "cost 703 vs best 703",
+     "cost 703 vs best 703"
+    ],
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "best": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "speed": {
+   "helium": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.01341,
+    "when": "2026-12-18T16:02:17Z",
+    "level": "low",
+    "tps": 403.0,
+    "tps_all": [
+     411.9,
+     420.1,
+     403.0,
+     392.5,
+     390.2
+    ],
+    "ttft": 5.02,
+    "total": 6.518,
+    "out": 612
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.01634,
+    "when": "2026-12-18T15:59:15Z",
+    "level": "low",
+    "tps": 317.6,
+    "tps_all": [
+     337.8,
+     294.8,
+     318.2,
+     299.5,
+     317.6
+    ],
+    "ttft": 7.916,
+    "total": 9.967,
+    "out": 625
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.00405,
+    "when": "2026-12-18T15:59:09Z",
+    "level": "low",
+    "tps": 467.7,
+    "tps_all": [
+     486.8,
+     467.7,
+     559.0,
+     435.5,
+     448.9
+    ],
+    "ttft": 3.77,
+    "total": 4.675,
+    "out": 571
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.03628,
+    "when": "2026-12-18T16:01:15Z",
+    "level": "low",
+    "tps": 192.3,
+    "tps_all": [
+     200.5,
+     185.1,
+     198.0,
+     189.6,
+     192.3
+    ],
+    "ttft": 17.694,
+    "total": 20.512,
+    "out": 593
+   }
+  },
+  "logic": {
+   "helium": {
+    "n": 3,
+    "ok": 3,
+    "score": 1.0,
+    "cost": 0.04961,
+    "when": "2026-12-18T15:56:49Z",
+    "level": "high",
+    "sec": 18.0,
+    "secs": [
+     15.9,
+     18.0,
+     18.7
+    ],
+    "thought": 6166,
+    "oks": [
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "30/30 people right",
+     "30/30 people right",
+     "30/30 people right"
+    ],
+    "rights": [
+     30,
+     30,
+     30
+    ],
+    "of": 30
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.05158,
+    "when": "2026-12-17T15:11:52Z",
+    "level": "high",
+    "sec": 24.1,
+    "secs": [
+     20.6,
+     22.6,
+     24.1,
+     24.3,
+     31.2
+    ],
+    "thought": 6431,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "30/30 people right",
+     "30/30 people right",
+     "30/30 people right",
+     "30/30 people right",
+     "30/30 people right"
+    ],
+    "rights": [
+     30,
+     30,
+     30,
+     30,
+     30
+    ],
+    "of": 30
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 0,
+    "score": 0.6667,
+    "cost": 0.05976,
+    "when": "2026-12-17T15:11:48Z",
+    "level": "high",
+    "sec": 62.6,
+    "secs": [
+     50.8,
+     61.8,
+     62.6,
+     68.9,
+     78.1
+    ],
+    "thought": 23526,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "21/30 people right",
+     "17/30 people right",
+     "15/30 people right",
+     "18/30 people right",
+     "29/30 people right"
+    ],
+    "rights": [
+     21,
+     17,
+     15,
+     18,
+     29
+    ],
+    "of": 30
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.1094,
+    "when": "2026-12-17T15:11:55Z",
+    "level": "high",
+    "sec": 44.6,
+    "secs": [
+     40.0,
+     40.6,
+     44.6,
+     46.2,
+     50.1
+    ],
+    "thought": 6845,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "30/30 people right",
+     "30/30 people right",
+     "30/30 people right",
+     "30/30 people right",
+     "30/30 people right"
+    ],
+    "rights": [
+     30,
+     30,
+     30,
+     30,
+     30
+    ],
+    "of": 30
+   }
+  },
+  "ledger": {
+   "helium": {
+    "n": 3,
+    "ok": 3,
+    "score": 1.0,
+    "cost": 0.34651,
+    "when": "2026-12-18T15:57:00Z",
+    "level": "high",
+    "sec": 80.6,
+    "secs": [
+     79.2,
+     80.6,
+     85.6
+    ],
+    "thought": 36963,
+    "oks": [
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "5/5 answers right",
+     "5/5 answers right",
+     "5/5 answers right"
+    ],
+    "rights": [
+     5,
+     5,
+     5
+    ],
+    "of": 5
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.27013,
+    "when": "2026-12-17T15:12:45Z",
+    "level": "high",
+    "sec": 82.0,
+    "secs": [
+     63.5,
+     66.7,
+     82.0,
+     99.2,
+     109.9
+    ],
+    "thought": 26779,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "5/5 answers right",
+     "5/5 answers right",
+     "5/5 answers right",
+     "5/5 answers right",
+     "5/5 answers right"
+    ],
+    "rights": [
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "of": 5
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 0,
+    "score": 0.32,
+    "cost": 0.09762,
+    "when": "2026-12-17T15:12:42Z",
+    "level": "high",
+    "sec": 69.2,
+    "secs": [
+     57.3,
+     69.0,
+     69.2,
+     69.9,
+     70.8
+    ],
+    "thought": 33444,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "1/5 answers right",
+     "3/5 answers right",
+     "3/5 answers right",
+     "1/5 answers right",
+     "0/5 answers right"
+    ],
+    "rights": [
+     1,
+     3,
+     3,
+     1,
+     0
+    ],
+    "of": 5
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.68467,
+    "when": "2026-12-17T15:12:48Z",
+    "level": "high",
+    "sec": 184.8,
+    "secs": [
+     178.9,
+     180.8,
+     184.8,
+     190.6,
+     215.9
+    ],
+    "thought": 36406,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "5/5 answers right",
+     "5/5 answers right",
+     "5/5 answers right",
+     "5/5 answers right",
+     "5/5 answers right"
+    ],
+    "rights": [
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "of": 5
+   }
+  },
+  "fiendish": {
+   "helium": {
+    "n": 3,
+    "ok": 3,
+    "score": 1.0,
+    "cost": 0.15009,
+    "when": "2026-12-18T15:57:41Z",
+    "level": "high",
+    "sec": 52.9,
+    "secs": [
+     49.1,
+     52.9,
+     58.3
+    ],
+    "thought": 19883,
+    "oks": [
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells"
+    ],
+    "wrong_cells": [
+     0,
+     0,
+     0
+    ],
+    "rights": [
+     81,
+     81,
+     81
+    ],
+    "of": 81
+   },
+   "hydrogen": {
+    "n": 5,
+    "ok": 4,
+    "score": 0.8,
+    "cost": 0.19117,
+    "when": "2026-12-17T15:13:36Z",
+    "level": "high",
+    "sec": 102.2,
+    "secs": [
+     71.5,
+     90.7,
+     102.2,
+     105.3,
+     110.1
+    ],
+    "thought": 25258,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "details": [
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
+     "no 9x9 grid in the answer"
+    ],
+    "wrong_cells": [
+     0,
+     0,
+     0,
+     0,
+     81
+    ],
+    "rights": [
+     81,
+     81,
+     81,
+     81,
+     0
+    ],
+    "of": 81
+   },
+   "lite35": {
+    "n": 5,
+    "ok": 0,
+    "score": 0.3432,
+    "cost": 0.06185,
+    "when": "2026-12-17T15:13:33Z",
+    "level": "high",
+    "sec": 62.6,
+    "secs": [
+     53.1,
+     54.8,
+     62.6,
+     64.8,
+     66.8
+    ],
+    "thought": 24629,
+    "oks": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "details": [
+     "52 wrong cells",
+     "50 wrong cells",
+     "69 wrong cells",
+     "39 wrong cells",
+     "56 wrong cells"
+    ],
+    "wrong_cells": [
+     52,
+     50,
+     69,
+     39,
+     56
+    ],
+    "rights": [
+     29,
+     31,
+     12,
+     42,
+     25
+    ],
+    "of": 81
+   },
+   "neon": {
+    "n": 5,
+    "ok": 5,
+    "score": 1.0,
+    "cost": 0.36194,
+    "when": "2026-12-17T15:13:39Z",
+    "level": "high",
+    "sec": 149.1,
+    "secs": [
+     121.6,
+     134.0,
+     149.1,
+     158.9,
+     161.9
+    ],
+    "thought": 24001,
+    "oks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "details": [
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells"
+    ],
+    "wrong_cells": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rights": [
+     81,
+     81,
+     81,
+     81,
+     81
+    ],
+    "of": 81
+   }
+  },
+  "math": {},
+  "route_xl": {},
+  "pack_xl": {},
+  "sched_xl": {}
+ },
+ "sudoku_reference_10nov": {},
+ "sizes": {
+  "code_cases": 60,
+  "extract_fields": 105,
+  "extract_notes": 15,
+  "sudoku_clues": 24,
+  "logic_people": 30,
+  "logic_statements": 35,
+  "ledger_lines": 1310,
+  "ledger_questions": 5,
+  "fiendish_clues": 24,
+  "math_problems": 8
+ }
+}
