@@ -36,15 +36,18 @@ Python in a separate process with a timeout. `graded_xl.py` and `xl/` hold an ev
 run for the video (too costly on Neon); `xl/` needs numpy and scipy.
 
 ## Results (18 Dec 2026, launch day)
-- **Gemini Helium:** Sudoku 3/3 (median 1.0 min, $0.17 a try); code 3/3 clean runs (median 26 s, 8,184 thinking tokens, $0.069); extraction 3/3 perfect, 105/105 fields (median 6 s, $0.0170); speed 403 tokens/s, first token 5.0 s; hard round 100% (logic 30/30, ledger 5/5, fiendish Sudoku 3/3 solved); graded round 99.8% of the best answer (route 99.3%, pack 100%, schedule 100%)
+- **Gemini Helium:** Sudoku 5/5 (median 1.0 min, $0.17 a try); code 5/5 clean runs (median 25 s, 8,006 thinking tokens, $0.068); extraction 5/5 perfect, 105/105 fields (median 6 s, $0.0163); speed 403 tokens/s, first token 5.0 s; hard round 100% (logic 30/30, ledger 5/5, fiendish Sudoku 5/5 solved); graded round 99.8% of the best answer (route 99.4%, pack 100%, schedule 100%)
 - **Gemini 3.5 Flash-Lite:** Sudoku 0/5 (median 1.2 min, $0.08 a try); code 1/5 clean runs (median 36 s, 14,146 thinking tokens, $0.039); extraction 0/5 perfect, 103/105 fields on average (median 4 s, $0.0037); speed 468 tokens/s, first token 3.8 s; hard round 44% (logic 20/30, ledger 1.6/5, fiendish Sudoku 0/5 solved); graded round 90.1% (route 92.6%, pack 97.9%, schedule 79.7%)
 - **Gemini 4 Hydrogen:** Sudoku 5/5 (median 2.3 min, $0.25 a try); code 5/5 clean runs (median 41 s, 7,859 thinking tokens, $0.067); extraction 5/5 perfect, 105/105 fields (median 15 s, $0.0234); speed 318 tokens/s, first token 7.9 s; hard round 93% (logic 30/30, ledger 5/5, fiendish Sudoku 4/5 solved: one try answered "no valid solution"); graded round 99.8% (route 99.4%, pack 100%, schedule 100%)
 - **Gemini 4 Neon:** Sudoku 5/5 (median 2.8 min, $0.42 a try); code 5/5 clean runs (median 1.6 min, 14,058 thinking tokens, $0.227); extraction 5/5 perfect, 105/105 fields (median 19 s, $0.0488); speed 192 tokens/s, first token 17.7 s; hard round 100% (logic 30/30, ledger 5/5, fiendish Sudoku 5/5 solved); graded round 100% (route 100% from 1 try, pack 100%, schedule 100%)
 
-One run of all six scored tests (one try each, thinking tokens included): Helium $0.98, Flash-Lite $0.20, Hydrogen $1.06, Neon $3.19.
+One run of the six scored tests in the video's bill (Sudoku, code, extraction, route, pack, schedule; one try each, thinking tokens included): Helium $0.95 ($0.98 in the video, from 3 tries), Flash-Lite $0.20, Hydrogen $1.06, Neon $3.19.
 
 ## Notes
-- Helium had 3 tries per test, the others 5. Neon's route test has 1 try. That is a small sample: run it on your own workload.
+- **Update, 19 Dec 2026:** the video used 3 tries per test for Helium (to stay within my test budget) and 5 for the others.
+  I ran Helium's tries 4 and 5 the night after launch, so every Helium test is now out of 5, like the others. Both new tries
+  passed on every pass-or-fail test; on the graded round, route moved from 99.3% to 99.4% and the total stays 99.8%.
+- Neon's route test has 1 try. Five tries per test is still a small sample: run it on your own workload.
 - Hydrogen's Sudoku, code and extraction results are the 12 Nov 2026 run from the Hydrogen video (same prompts, same model id).
   Everything else, including the speed test for all four models, was run on 18 Dec 2026.
 - Speed was measured from one machine over the public API, so your numbers will differ.
