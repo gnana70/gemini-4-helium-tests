@@ -1,0 +1,44 @@
+{
+ "test": "route",
+ "model_key": "neon",
+ "model": "gemini-4-neon",
+ "run": 4,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:23:03Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdWXzRqYTg3NEpJSEVnOFVQM0l2dXFRZxIXVl80amE4NzRKSUhFZzhVUDNJdnVxUWc",
+ "seconds": 571.8,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:32:35Z",
+ "server_updated": "2026-12-17T15:32:35Z",
+ "tokens_in": 66408,
+ "thought_tokens": 96347,
+ "tokens_out_incl_thinking": 96461,
+ "cost_usd": 1.646139,
+ "usage": {
+  "total_tokens": 162869,
+  "total_input_tokens": 66408,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 66408
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 114,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 114
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 96347
+ },
+ "text": "{\"tour\": [0, 5, 7, 19, 8, 6, 13, 20, 28, 4, 2, 22, 29, 17, 11, 27, 26, 24, 18, 9, 16, 21, 25, 14, 1, 12, 3, 23, 10, 15]}",
+ "ok": true,
+ "score": 1.0,
+ "length": 495.15,
+ "best": 495.15,
+ "detail": "495.1 vs best 495.1"
+}

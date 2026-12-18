@@ -1,0 +1,44 @@
+{
+ "test": "route",
+ "model_key": "helium",
+ "model": "gemini-helium",
+ "run": 2,
+ "level": "high",
+ "submitted_utc": "2026-12-18T15:54:23Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdMMWNsYTRMM005eTJnOFVQeU9TZjRRURIXTDFjbGE0TDNNOXkyZzhVUHlPU2Y0UVE",
+ "seconds": 148.3,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-18T15:56:52Z",
+ "server_updated": "2026-12-18T15:56:52Z",
+ "tokens_in": 436,
+ "thought_tokens": 56572,
+ "tokens_out_incl_thinking": 56686,
+ "cost_usd": 0.425799,
+ "usage": {
+  "total_tokens": 57122,
+  "total_input_tokens": 436,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 436
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 114,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 114
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 56572
+ },
+ "text": "{\"tour\": [0, 18, 9, 24, 26, 27, 17, 11, 13, 20, 28, 29, 22, 2, 4, 25, 1, 14, 21, 16, 12, 3, 23, 10, 15, 19, 8, 6, 7, 5]}",
+ "ok": false,
+ "score": 0.9927,
+ "length": 498.77,
+ "best": 495.15,
+ "detail": "498.8 vs best 495.1"
+}

@@ -1,0 +1,44 @@
+{
+ "test": "route",
+ "model_key": "hydrogen",
+ "model": "gemini-4-hydrogen",
+ "run": 1,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:22:28Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdOUDRqYS1TN0k2dmc0dDRQeTRMdzRBURIXTlA0amEtUzdJNnZnNHQ0UHk0THc0QVE",
+ "seconds": 163.9,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:25:12Z",
+ "server_updated": "2026-12-17T15:25:12Z",
+ "tokens_in": 436,
+ "thought_tokens": 46674,
+ "tokens_out_incl_thinking": 46788,
+ "cost_usd": 0.351564,
+ "usage": {
+  "total_tokens": 47224,
+  "total_input_tokens": 436,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 436
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 114,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 114
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 46674
+ },
+ "text": "{\"tour\": [0, 15, 10, 23, 3, 12, 16, 21, 14, 1, 25, 4, 2, 28, 20, 29, 22, 17, 11, 13, 6, 8, 19, 5, 7, 27, 26, 24, 9, 18]}",
+ "ok": false,
+ "score": 0.9957,
+ "length": 497.26,
+ "best": 495.15,
+ "detail": "497.3 vs best 495.1"
+}

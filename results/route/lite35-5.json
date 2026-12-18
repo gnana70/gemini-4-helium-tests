@@ -1,0 +1,39 @@
+{
+ "test": "route",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 5,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:23:07Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdXXzRqYTVDM0xQMnB6N3NQN2R1Z2lBbxIXV180amE1QzNMUDJwejdzUDdkdWdpQW8",
+ "seconds": 11.5,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:23:19Z",
+ "server_updated": "2026-12-17T15:23:19Z",
+ "tokens_in": 404,
+ "thought_tokens": 4967,
+ "tokens_out_incl_thinking": 5085,
+ "cost_usd": 0.012834,
+ "usage": {
+  "total_tokens": 5489,
+  "total_input_tokens": 404,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 404
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 118,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 4967,
+  "initial_input_tokens": 404
+ },
+ "text": "```json\n{\"tour\": [0, 15, 10, 23, 3, 12, 21, 16, 25, 1, 14, 9, 18, 24, 2, 4, 28, 20, 29, 22, 17, 11, 13, 6, 8, 19, 7, 5, 27, 26]}\n```",
+ "ok": false,
+ "score": 0.9595,
+ "length": 516.05,
+ "best": 495.15,
+ "detail": "516.0 vs best 495.1"
+}
