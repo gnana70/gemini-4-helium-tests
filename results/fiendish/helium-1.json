@@ -1,0 +1,43 @@
+{
+ "test": "fiendish",
+ "model_key": "helium",
+ "model": "gemini-helium",
+ "run": 1,
+ "level": "high",
+ "submitted_utc": "2026-12-18T15:57:41Z",
+ "status": "completed",
+ "interaction_id": "v1_Chc5VmNsYTVHbEo2TEY0dDRQeWI2OTBBbxIXOVZjbGE1R2xKNkxGNHQ0UHliNjkwQW8",
+ "seconds": 58.3,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-18T15:58:40Z",
+ "server_updated": "2026-12-18T15:58:40Z",
+ "tokens_in": 173,
+ "thought_tokens": 21472,
+ "tokens_out_incl_thinking": 21566,
+ "cost_usd": 0.162004,
+ "usage": {
+  "total_tokens": 21739,
+  "total_input_tokens": 173,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 173
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 94,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 94
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 21472
+ },
+ "text": "ANSWER\n349751628\n721986345\n865234179\n586392417\n173845296\n294167853\n618479532\n932518764\n457623981\nEND",
+ "ok": true,
+ "score": 1.0,
+ "detail": "0 wrong cells",
+ "wrong": 0
+}

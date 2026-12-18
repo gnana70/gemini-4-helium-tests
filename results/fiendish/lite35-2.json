@@ -1,0 +1,38 @@
+{
+ "test": "fiendish",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 2,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:13:43Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdKX3dqYV9hUk1mYkI2OTRQMHVxc2lRcxIXSl93amFfYVJNZmJCNjk0UDB1cXNpUXM",
+ "seconds": 54.8,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:14:38Z",
+ "server_updated": "2026-12-17T15:14:38Z",
+ "tokens_in": 141,
+ "thought_tokens": 20910,
+ "tokens_out_incl_thinking": 21003,
+ "cost_usd": 0.05255,
+ "usage": {
+  "total_tokens": 21144,
+  "total_input_tokens": 141,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 141
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 93,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 20910,
+  "initial_input_tokens": 141
+ },
+ "text": "ANSWER\n349675128\n721893546\n658124973\n136482957\n983765214\n294317685\n517498632\n462519864\n875236491\nEND",
+ "ok": false,
+ "score": 0.3827,
+ "detail": "50 wrong cells",
+ "wrong": 50
+}

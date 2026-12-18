@@ -1,0 +1,43 @@
+{
+ "test": "fiendish",
+ "model_key": "neon",
+ "model": "gemini-4-neon",
+ "run": 3,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:14:03Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdPX3dqYTVpb0dfRGRxZmtQLTlTSHNBYxIXT193amE1aW9HX0RkcWZrUC05U0hzQWM",
+ "seconds": 158.9,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:16:42Z",
+ "server_updated": "2026-12-17T15:16:42Z",
+ "tokens_in": 173,
+ "thought_tokens": 26274,
+ "tokens_out_incl_thinking": 26368,
+ "cost_usd": 0.396039,
+ "usage": {
+  "total_tokens": 26541,
+  "total_input_tokens": 173,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 173
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 94,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 94
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 26274
+ },
+ "text": "ANSWER\n349751628\n721986345\n865234179\n586392417\n173845296\n294167853\n618479532\n932518764\n457623981\nEND",
+ "ok": true,
+ "score": 1.0,
+ "detail": "0 wrong cells",
+ "wrong": 0
+}
