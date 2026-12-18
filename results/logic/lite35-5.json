@@ -1,0 +1,39 @@
+{
+ "test": "logic",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 5,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:12:30Z",
+ "status": "completed",
+ "interaction_id": "v1_ChczdnNqYTZxN0hkaWMzTFVQcGNMendBdxIXM3ZzamE2cTdIZGljM0xVUHBjTHp3QXc",
+ "seconds": 61.8,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:13:32Z",
+ "server_updated": "2026-12-17T15:13:32Z",
+ "tokens_in": 830,
+ "thought_tokens": 23338,
+ "tokens_out_incl_thinking": 23614,
+ "cost_usd": 0.059284,
+ "usage": {
+  "total_tokens": 24444,
+  "total_input_tokens": 830,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 830
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 276,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 23338,
+  "initial_input_tokens": 830
+ },
+ "text": "```json\n{\n  \"Ada\": \"knave\",\n  \"Bo\": \"knight\",\n  \"Cy\": \"knight\",\n  \"Dee\": \"knave\",\n  \"Eli\": \"knave\",\n  \"Fay\": \"knave\",\n  \"Gus\": \"knave\",\n  \"Hal\": \"knight\",\n  \"Ivy\": \"knave\",\n  \"Jon\": \"knight\",\n  \"Kai\": \"knave\",\n  \"Lea\": \"knave\",\n  \"Max\": \"knight\",\n  \"Nia\": \"knight\",\n  \"Oto\": \"knave\",\n  \"Pia\": \"knight\",\n  \"Quin\": \"knave\",\n  \"Rae\": \"knave\",\n  \"Sol\": \"knave\",\n  \"Tia\": \"knight\",\n  \"Uma\": \"knight\",\n  \"Vic\": \"knight\",\n  \"Wes\": \"knight\",\n  \"Xan\": \"knave\",\n  \"Yul\": \"knave\",\n  \"Zoe\": \"knave\",\n  \"Abe\": \"knave\",\n  \"Bea\": \"knave\",\n  \"Cal\": \"knight\",\n  \"Dru\": \"knave\"\n}\n```",
+ "ok": false,
+ "score": 0.9667,
+ "right": 29,
+ "of": 30,
+ "detail": "29/30 people right"
+}
