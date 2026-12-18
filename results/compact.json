@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T16:13:05Z",
+ "generated_utc": "2026-12-18T18:40:17Z",
  "models": {
   "lite35": {
    "id": "gemini-3.5-flash-lite",
@@ -44,20 +44,24 @@
  "tests": {
   "sudoku": {
    "helium": {
-    "n": 3,
-    "ok": 3,
+    "n": 5,
+    "ok": 5,
     "score": 1.0,
-    "cost": 0.1745,
+    "cost": 0.16924,
     "when": "2026-12-18T15:52:39Z",
     "level": "high",
-    "sec": 61.6,
+    "sec": 60.1,
     "secs": [
+     54.3,
      54.5,
+     60.1,
      61.6,
      68.1
     ],
-    "thought": 23138,
+    "thought": 22436,
     "oks": [
+     true,
+     true,
      true,
      true,
      true
@@ -65,9 +69,13 @@
     "details": [
      "0 wrong cells",
      "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
      "0 wrong cells"
     ],
     "wrong_cells": [
+     0,
+     0,
      0,
      0,
      0
@@ -190,20 +198,24 @@
   },
   "code": {
    "helium": {
-    "n": 3,
-    "ok": 3,
+    "n": 5,
+    "ok": 5,
     "score": 1.0,
-    "cost": 0.06905,
+    "cost": 0.06762,
     "when": "2026-12-18T15:52:51Z",
     "level": "high",
-    "sec": 25.7,
+    "sec": 25.4,
     "secs": [
      22.9,
+     24.3,
+     25.4,
      25.7,
      31.3
     ],
-    "thought": 8184,
+    "thought": 8006,
     "oks": [
+     true,
+     true,
      true,
      true,
      true
@@ -211,9 +223,13 @@
     "details": [
      "60/60 hidden cases",
      "60/60 hidden cases",
+     "60/60 hidden cases",
+     "60/60 hidden cases",
      "60/60 hidden cases"
     ],
     "passed": [
+     60,
+     60,
      60,
      60,
      60
@@ -336,20 +352,24 @@
   },
   "extract": {
    "helium": {
-    "n": 3,
-    "ok": 3,
+    "n": 5,
+    "ok": 5,
     "score": 1.0,
-    "cost": 0.01702,
+    "cost": 0.01634,
     "when": "2026-12-18T15:53:42Z",
     "level": "low",
-    "sec": 6.5,
+    "sec": 5.7,
     "secs": [
+     4.1,
      4.3,
+     5.7,
      6.5,
      7.6
     ],
-    "thought": 694,
+    "thought": 604,
     "oks": [
+     true,
+     true,
      true,
      true,
      true
@@ -357,11 +377,15 @@
     "details": [
      "105/105 fields",
      "105/105 fields",
+     "105/105 fields",
+     "105/105 fields",
      "105/105 fields"
     ],
     "wrong_keys": {},
     "us_date_errors": 0,
     "fields": [
+     105,
+     105,
      105,
      105,
      105
@@ -492,20 +516,24 @@
   },
   "route": {
    "helium": {
-    "n": 3,
+    "n": 5,
     "ok": 0,
-    "score": 0.9933,
-    "cost": 0.421,
+    "score": 0.9943,
+    "cost": 0.38311,
     "when": "2026-12-18T15:54:18Z",
     "level": "high",
-    "sec": 148.3,
+    "sec": 126.7,
     "secs": [
+     111.3,
+     119.0,
      126.7,
      148.3,
      153.0
     ],
-    "thought": 55932,
+    "thought": 50880,
     "oks": [
+     false,
+     false,
      false,
      false,
      false
@@ -513,14 +541,20 @@
     "details": [
      "498.8 vs best 495.1",
      "498.8 vs best 495.1",
-     "497.9 vs best 495.1"
+     "497.9 vs best 495.1",
+     "497.3 vs best 495.1",
+     "497.3 vs best 495.1"
     ],
     "scores": [
      0.9927,
      0.9927,
-     0.9945
+     0.9945,
+     0.9957,
+     0.9957
     ],
     "best": [
+     false,
+     false,
      false,
      false,
      false
@@ -644,20 +678,24 @@
   },
   "pack": {
    "helium": {
-    "n": 3,
-    "ok": 3,
+    "n": 5,
+    "ok": 5,
     "score": 1.0,
-    "cost": 0.13464,
+    "cost": 0.12781,
     "when": "2026-12-18T15:54:31Z",
     "level": "high",
-    "sec": 46.1,
+    "sec": 42.7,
     "secs": [
+     40.7,
+     41.7,
      42.7,
      46.1,
      48.2
     ],
-    "thought": 17760,
+    "thought": 16850,
     "oks": [
+     true,
+     true,
      true,
      true,
      true
@@ -665,14 +703,20 @@
     "details": [
      "value 805 vs best 805",
      "value 805 vs best 805",
+     "value 805 vs best 805",
+     "value 805 vs best 805",
      "value 805 vs best 805"
     ],
     "scores": [
      1.0,
      1.0,
+     1.0,
+     1.0,
      1.0
     ],
     "best": [
+     true,
+     true,
      true,
      true,
      true
@@ -816,20 +860,24 @@
   },
   "sched": {
    "helium": {
-    "n": 3,
-    "ok": 3,
+    "n": 5,
+    "ok": 5,
     "score": 1.0,
-    "cost": 0.16869,
+    "cost": 0.18904,
     "when": "2026-12-18T15:56:04Z",
     "level": "high",
-    "sec": 65.1,
+    "sec": 68.0,
     "secs": [
      59.7,
      65.1,
-     68.0
+     68.0,
+     70.1,
+     94.0
     ],
-    "thought": 22370,
+    "thought": 25082,
     "oks": [
+     true,
+     true,
      true,
      true,
      true
@@ -837,14 +885,20 @@
     "details": [
      "cost 703 vs best 703",
      "cost 703 vs best 703",
+     "cost 703 vs best 703",
+     "cost 703 vs best 703",
      "cost 703 vs best 703"
     ],
     "scores": [
      1.0,
      1.0,
+     1.0,
+     1.0,
      1.0
     ],
     "best": [
+     true,
+     true,
      true,
      true,
      true
@@ -1066,20 +1120,24 @@
   },
   "logic": {
    "helium": {
-    "n": 3,
-    "ok": 3,
+    "n": 5,
+    "ok": 5,
     "score": 1.0,
-    "cost": 0.04961,
+    "cost": 0.05223,
     "when": "2026-12-18T15:56:49Z",
     "level": "high",
-    "sec": 18.0,
+    "sec": 18.7,
     "secs": [
      15.9,
      18.0,
-     18.7
+     18.7,
+     19.2,
+     19.4
     ],
-    "thought": 6166,
+    "thought": 6516,
     "oks": [
+     true,
+     true,
      true,
      true,
      true
@@ -1087,9 +1145,13 @@
     "details": [
      "30/30 people right",
      "30/30 people right",
+     "30/30 people right",
+     "30/30 people right",
      "30/30 people right"
     ],
     "rights": [
+     30,
+     30,
      30,
      30,
      30
@@ -1216,20 +1278,24 @@
   },
   "ledger": {
    "helium": {
-    "n": 3,
-    "ok": 3,
+    "n": 5,
+    "ok": 5,
     "score": 1.0,
-    "cost": 0.34651,
+    "cost": 0.33486,
     "when": "2026-12-18T15:57:00Z",
     "level": "high",
-    "sec": 80.6,
+    "sec": 79.4,
     "secs": [
+     71.7,
      79.2,
+     79.4,
      80.6,
      85.6
     ],
-    "thought": 36963,
+    "thought": 35410,
     "oks": [
+     true,
+     true,
      true,
      true,
      true
@@ -1237,9 +1303,13 @@
     "details": [
      "5/5 answers right",
      "5/5 answers right",
+     "5/5 answers right",
+     "5/5 answers right",
      "5/5 answers right"
     ],
     "rights": [
+     5,
+     5,
      5,
      5,
      5
@@ -1366,20 +1436,24 @@
   },
   "fiendish": {
    "helium": {
-    "n": 3,
-    "ok": 3,
+    "n": 5,
+    "ok": 5,
     "score": 1.0,
-    "cost": 0.15009,
+    "cost": 0.15602,
     "when": "2026-12-18T15:57:41Z",
     "level": "high",
-    "sec": 52.9,
+    "sec": 57.9,
     "secs": [
      49.1,
      52.9,
-     58.3
+     57.9,
+     58.3,
+     60.4
     ],
-    "thought": 19883,
+    "thought": 20675,
     "oks": [
+     true,
+     true,
      true,
      true,
      true
@@ -1387,14 +1461,20 @@
     "details": [
      "0 wrong cells",
      "0 wrong cells",
+     "0 wrong cells",
+     "0 wrong cells",
      "0 wrong cells"
     ],
     "wrong_cells": [
      0,
      0,
+     0,
+     0,
      0
     ],
     "rights": [
+     81,
+     81,
      81,
      81,
      81
