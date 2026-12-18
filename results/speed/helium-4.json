@@ -1,0 +1,22 @@
+{
+ "test": "speed",
+ "model_key": "helium",
+ "model": "gemini-helium",
+ "run": 4,
+ "level": "low",
+ "started_utc": "2026-12-18T16:09:55Z",
+ "ttft_s": 5.108,
+ "total_s": 6.543,
+ "gen_s": 1.434,
+ "output_tokens": 563,
+ "thought_tokens": 1121,
+ "tokens_in": 79,
+ "chunks": 24,
+ "words": 492,
+ "tps": 392.5,
+ "tps_end_to_end": 86.0,
+ "cost_usd": 0.012748,
+ "ok": true,
+ "score": 1.0,
+ "note": "tps = answer tokens / (last chunk - first answer chunk), measured from this machine; few chunks make it less exact"
+}

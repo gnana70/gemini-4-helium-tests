@@ -1,0 +1,22 @@
+{
+ "test": "speed",
+ "model_key": "hydrogen",
+ "model": "gemini-4-hydrogen",
+ "run": 5,
+ "level": "low",
+ "started_utc": "2026-12-18T16:10:06Z",
+ "ttft_s": 11.207,
+ "total_s": 12.955,
+ "gen_s": 1.748,
+ "output_tokens": 555,
+ "thought_tokens": 2167,
+ "tokens_in": 79,
+ "chunks": 24,
+ "words": 467,
+ "tps": 317.6,
+ "tps_end_to_end": 42.8,
+ "cost_usd": 0.020533,
+ "ok": true,
+ "score": 1.0,
+ "note": "tps = answer tokens / (last chunk - first answer chunk), measured from this machine; few chunks make it less exact"
+}

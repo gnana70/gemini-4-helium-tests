@@ -1,0 +1,22 @@
+{
+ "test": "speed",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 5,
+ "level": "low",
+ "started_utc": "2026-12-18T16:10:01Z",
+ "ttft_s": 3.352,
+ "total_s": 4.646,
+ "gen_s": 1.294,
+ "output_tokens": 581,
+ "thought_tokens": 973,
+ "tokens_in": 47,
+ "chunks": 25,
+ "words": 504,
+ "tps": 448.9,
+ "tps_end_to_end": 125.0,
+ "cost_usd": 0.003899,
+ "ok": true,
+ "score": 1.0,
+ "note": "tps = answer tokens / (last chunk - first answer chunk), measured from this machine; few chunks make it less exact"
+}

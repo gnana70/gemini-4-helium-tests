@@ -1,0 +1,22 @@
+{
+ "test": "speed",
+ "model_key": "neon",
+ "model": "gemini-4-neon",
+ "run": 2,
+ "level": "low",
+ "started_utc": "2026-12-18T16:04:37Z",
+ "ttft_s": 13.903,
+ "total_s": 17.263,
+ "gen_s": 3.36,
+ "output_tokens": 622,
+ "thought_tokens": 1436,
+ "tokens_in": 79,
+ "chunks": 26,
+ "words": 533,
+ "tps": 185.1,
+ "tps_end_to_end": 36.0,
+ "cost_usd": 0.031107,
+ "ok": true,
+ "score": 1.0,
+ "note": "tps = answer tokens / (last chunk - first answer chunk), measured from this machine; few chunks make it less exact"
+}
