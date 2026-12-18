@@ -1,0 +1,53 @@
+{
+ "test": "ledger",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 5,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:13:24Z",
+ "status": "completed",
+ "interaction_id": "v1_ChdGZndqYS1DS0RMYTQ2OTRQa3JQYWlBcxIXRmZ3amEtQ0tETGE0Njk0UGtyUGFpQXM",
+ "seconds": 57.3,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:14:22Z",
+ "server_updated": "2026-12-17T15:14:22Z",
+ "tokens_in": 46068,
+ "thought_tokens": 30013,
+ "tokens_out_incl_thinking": 30098,
+ "cost_usd": 0.089065,
+ "usage": {
+  "total_tokens": 76166,
+  "total_input_tokens": 46068,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 46068
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 85,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 30013,
+  "initial_input_tokens": 46068
+ },
+ "text": "```json\n{\n  \"q1\": 1620.83,\n  \"q2\": 14046.59,\n  \"q3\": 46936.87,\n  \"q4\": 36975.22,\n  \"q5\": 7224.02\n}\n```",
+ "ok": false,
+ "score": 0.0,
+ "right": 0,
+ "of": 5,
+ "detail": "0/5 answers right",
+ "per_question": {
+  "q1": false,
+  "q2": false,
+  "q3": false,
+  "q4": false,
+  "q5": false
+ },
+ "got": {
+  "q1": 1620.83,
+  "q2": 14046.59,
+  "q3": 46936.87,
+  "q4": 36975.22,
+  "q5": 7224.02
+ }
+}
