@@ -1,0 +1,44 @@
+{
+ "test": "sched",
+ "model_key": "hydrogen",
+ "model": "gemini-4-hydrogen",
+ "run": 5,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:25:19Z",
+ "status": "completed",
+ "interaction_id": "v1_Chc0UDRqYTlqakZzbk42OTRQa0lTY3FRbxIXNFA0amE5ampGc25ONjk0UGtJU2NxUW8",
+ "seconds": 106.1,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:27:06Z",
+ "server_updated": "2026-12-17T15:27:06Z",
+ "tokens_in": 321,
+ "thought_tokens": 31174,
+ "tokens_out_incl_thinking": 31232,
+ "cost_usd": 0.234721,
+ "usage": {
+  "total_tokens": 31553,
+  "total_input_tokens": 321,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 321
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 58,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 58
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 31174
+ },
+ "text": "{\"order\": [14, 7, 9, 10, 4, 8, 0, 1, 15, 11, 12, 13, 5, 2, 3, 6]}",
+ "ok": true,
+ "score": 1.0,
+ "cost": 703,
+ "opt": 703,
+ "detail": "cost 703 vs best 703"
+}

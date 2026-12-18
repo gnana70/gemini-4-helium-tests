@@ -1,0 +1,39 @@
+{
+ "test": "sched",
+ "model_key": "lite35",
+ "model": "gemini-3.5-flash-lite",
+ "run": 5,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:25:15Z",
+ "status": "completed",
+ "interaction_id": "v1_ChczUDRqYTUyWUJJam40dDRQdmFEZHlRZxIXM1A0amE1MllCSWpuNHQ0UHZhRGR5UWc",
+ "seconds": 21.4,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:25:37Z",
+ "server_updated": "2026-12-17T15:25:37Z",
+ "tokens_in": 288,
+ "thought_tokens": 7754,
+ "tokens_out_incl_thinking": 7811,
+ "cost_usd": 0.019614,
+ "usage": {
+  "total_tokens": 8099,
+  "total_input_tokens": 288,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 288
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 57,
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 7754,
+  "initial_input_tokens": 288
+ },
+ "text": "{\"order\": [14, 7, 9, 10, 4, 8, 0, 1, 13, 5, 15, 3, 11, 2, 6, 12]}",
+ "ok": false,
+ "score": 0.6473,
+ "cost": 1086,
+ "opt": 703,
+ "detail": "cost 1086 vs best 703"
+}

@@ -1,0 +1,44 @@
+{
+ "test": "sched",
+ "model_key": "neon",
+ "model": "gemini-4-neon",
+ "run": 1,
+ "level": "high",
+ "submitted_utc": "2026-12-17T15:24:42Z",
+ "status": "completed",
+ "interaction_id": "v1_Chd1djRqYTZ5OFBMTzk0dDRQOTRQLXNBZxIXdXY0amE2eThQTE85NHQ0UDk0UC1zQWc",
+ "seconds": 255.4,
+ "timing": "submit -> server \"updated\" stamp (1 s resolution)",
+ "server_created": "2026-12-17T15:28:58Z",
+ "server_updated": "2026-12-17T15:28:58Z",
+ "tokens_in": 321,
+ "thought_tokens": 40761,
+ "tokens_out_incl_thinking": 40824,
+ "cost_usd": 0.613323,
+ "usage": {
+  "total_tokens": 41145,
+  "total_input_tokens": 321,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 321
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 63,
+  "output_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 63
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 40761
+ },
+ "text": "```json\n{\"order\": [14, 7, 9, 10, 4, 8, 0, 1, 15, 11, 12, 13, 5, 2, 3, 6]}\n```",
+ "ok": true,
+ "score": 1.0,
+ "cost": 703,
+ "opt": 703,
+ "detail": "cost 703 vs best 703"
+}
